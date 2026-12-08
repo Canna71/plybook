@@ -9,6 +9,7 @@ import { createSignal } from "solid-js";
 import type { OnlineAccount } from "../online/onlinegames";
 import type { NewGame } from "../online/autosync";
 import type { RecentFile } from "./today";
+import type { TrapMode, TrapProgress } from "./traps";
 
 /** A place in a PDF: a page, how far down it the view starts (0–1), and the zoom */
 export type ReaderPlace = { page: number; offset: number; zoom: number };
@@ -122,6 +123,12 @@ export interface AppSettings {
         /** The reader's own bookmarks, by Library path (written as a whole), F.38 */
         bookmarks?: Record<string, { title: string; page: number }[]>;
     };
+    openings?: {
+        /** Opening traps trained, by "trap id:mode" (written as a whole),, P2.10 */
+        traps?: Record<string, TrapProgress>;
+        /** The trainer's last mode: avoid the trap or spring it */
+        trapMode?: TrapMode;
+    };
     library?: {
         /** The Library browser's order: by name, or modified (newest first) */
         sort?: "name" | "modified";
@@ -231,6 +238,10 @@ const DEFAULT: AppSettings = {
         places: {},
         pages: {},
         bookmarks: {},
+    },
+    openings: {
+        traps: {},
+        trapMode: "avoid",
     },
     library: {
         sort: "name",

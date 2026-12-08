@@ -138,3 +138,20 @@ repository.
       it into a game's title while editing: it goes in as plain text, one line.
 - [ ] **Rename a pasted game**: paste a game from the clipboard, click its title, rename it and
       press Enter; Save then creates the file with that name.
+
+## Opening traps, P2.10 (branch feature/opening-trainer)
+
+- [ ] **Avoid the trap**: Train → Opening traps. The line plays itself to the critical moment,
+      each move with its note and principles; the list follows the board. Play a safe move
+      (Légal's Mate: 5…dxe5): "Safe", a red arrow shows the bait, Back/Forward step through
+      the whole line. Play the bait instead (5…Bxd1): the punishment plays out to mate.
+- [ ] **Spring the trap**: switch the tab; after the bait, play the punishing moves. A wrong
+      move shows the right one with a green arrow; a different mate also counts.
+- [ ] **Progress**: the "due · new" count changes after a trap; quit and restart: the counts
+      and the chosen tab are kept. All traps lists each trap's next date.
+- [ ] **Analyze**: the button opens the line in Analysis with the notes as comments and the
+      bait marked ??.
+- [ ] **Trap hint in Analysis**: play 1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6 5.Nxe5: "About this
+      position" says Bxd1 looks natural and loses, with "Train it"; after 5…Bxd1 it says
+      Bxf7+ punishes it.
+- [ ] **Light theme**: the principle ticks and warnings and the bait in the line are readable.

@@ -62,6 +62,13 @@ export const NAVIGATION: NavGroup[] = [
         label: "Train",
         items: [
             {
+                id: "openings",
+                label: "Opening traps",
+                icon: "openings",
+                route: "/openings",
+                keywords: "traps opening principles training mistakes",
+            },
+            {
                 id: "puzzles",
                 label: "Puzzles",
                 icon: "puzzle",

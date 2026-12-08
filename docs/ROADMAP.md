@@ -420,6 +420,51 @@ How this file is used:
       `tutor.levelFrom`: default, puzzles, games).
     - Left for later: starting the level from online games, and a tutor for the opening
       (repertoire) phase.
+- [~] **P2.10 Opening training: principles, traps, reasons** (owner's question, 2026-12-08:
+  "train on principles not only memory, train against traps, explain the reasoning behind
+  moves"). Research, 2026-12: the repertoire tools (Chessable's MoveTrainer, Chessbook,
+  Listudy, ChessBase's Openings Trainer, the Lichess repertoire builders) drill lines by spaced
+  repetition, and Chessbook scores lines by Lichess statistics at the user's level; the reasons
+  are the course author's prose, and Listudy says itself it "can only help with memorization".
+  Trap training exists as fixed courses (Chessable, Listudy studies, ChessKid videos, Chess
+  Opening Blunders) that teach one side only. Lichess bloggers mined the database for where
+  club players' openings go wrong. None ties a move to the principle it follows or breaks.
+  - Status 2026-12-08 (`feature/opening-trainer`):
+    - [x] `models/openingprinciples.ts`: the rules of thumb per move of a line, no engine:
+      develops, centre pawn, opens a bishop, castles; cautions for a knight on the rim, the
+      queen out early, the same piece twice (not when it was attacked, captures or checks),
+      the king moving without castling, the f-pawn before castling, a rook's pawn with pieces
+      at home (not when it attacks a piece), a pawn grabbed two minors behind, the bishop in
+      front of the d-pawn. Tested.
+    - [x] Traps (`models/traps.ts`, `models/trapdata.ts`): 19 hand-written traps (Fool's and
+      Scholar's Mate, Légal, Petrov, Damiano, Caro-Kann smothered mate, QGA b5, French
+      Advance, Noah's Ark, Elephant, Lasker, Englund, Siberian, Stafford, Kieninger,
+      Blackburne Shilling, Mortimer, London b2, Fishing Pole), each with the bait marked, the
+      safe moves, the lesson and a note per key move. `traps.eval.ts` checks them with
+      Stockfish (depth 16): every bait loses 2.3 pawns or more (most lose 5+ or get mated),
+      every safe move is within 0.8 of the best, every punishing move is best or still wins
+      by 3+. It found six mistakes in the first draft (two wrong baits, a wrong punishing
+      move, several "safe" moves that lose), all fixed.
+    - [x] Opening traps screen (`/openings`, Train → Opening traps): "Avoid the trap" (the
+      line plays to the bait, you find a move that doesn't fall in; the bait plays out its
+      punishment) and "Spring the trap" (you find the punishing moves). Every move shows
+      its note and its principles; step through the whole line when done, or open it in
+      Analysis with the notes as comments. Leitner boxes per trap and side, kept in settings
+      (`openings.traps`). In Analysis, "About this position" names a known trap at the bait
+      position and after it, with a link to train it.
+    - [ ] Traps in the user's own openings: positions of their repertoire or games where the
+      most played reply at their level (Lichess explorer by rating, or Maia, P2.5) loses
+      against the engine's best: their own trap list, found instead of hand-written.
+    - [ ] An opening report in the game review: development, castling and tempo by move 10-12
+      for both sides, and the moves that broke a principle and cost something (engine loss),
+      to learn the principle from one's own games.
+    - [ ] Reasons in the repertoire trainer: after each move, its principles and (with an
+      engine) `explainMoveFull`; after a wrong move, what it allows.
+    - [ ] The tutor in Play for the opening (P2.9's "left for later"): comments on principles
+      during the first moves, and warns before a bait from the trap list.
+    - Known limits: in "Avoid the trap" only the listed safe moves count (another move that
+      also holds is shown as "not one of the moves known to hold", without a verdict);
+      principles are rules of thumb, shown next to the line's own notes, never as a verdict.
 
 ## Phase 3: databases and imports
 

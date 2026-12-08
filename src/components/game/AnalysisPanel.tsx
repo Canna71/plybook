@@ -18,6 +18,7 @@ import Moves from "./Moves";
 import ButtonBar from "./Buttonbar";
 import PositionFacts from "./PositionFacts";
 import OpeningName from "./OpeningName";
+import TrapHint from "./TrapHint";
 import HumanMoves from "./HumanMoves";
 import TablebaseInfo from "./TablebaseInfo";
 import ReviewPanel from "./ReviewPanel";
@@ -119,6 +120,7 @@ const AnalysisPanel: Component<{
             <Show when={analysing() && viewMode() === ViewMode.MOVES}>
                 <PanelSection id="insights" title="About this position">
                     <OpeningName />
+                    <TrapHint />
                     <PositionFacts />
                     <HumanMoves
                         moves={props.humanMoves()}

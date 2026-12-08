@@ -1,0 +1,122 @@
+// the opening traps trainer (OpeningTrainer.tsx)
+.openings_view {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0 16px 16px;
+    overflow: auto;
+
+    .openings-body {
+        display: flex;
+        gap: 16px;
+    }
+
+    .openings-board {
+        flex: 0 0 auto;
+        width: min(60%, calc(100vh - 120px));
+        // not stretched to the row's height: the board stays square
+        align-self: flex-start;
+        aspect-ratio: 1;
+    }
+
+    .openings-panel {
+        flex: 1;
+        min-width: 260px;
+        max-width: 480px;
+    }
+
+    .openings-modes {
+        margin-bottom: var(--rc-space-2);
+    }
+
+    .openings-line {
+        list-style: none;
+        margin: 0;
+        max-height: 40vh;
+        overflow: auto;
+        font-size: var(--rc-text-sm);
+
+        li {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 4px 6px;
+            border-radius: var(--rc-radius-small);
+            cursor: pointer;
+
+            &:hover {
+                background-color: var(--rc-surface-2);
+            }
+
+            &.current {
+                background-color: var(--rc-surface-2);
+                box-shadow: inset 3px 0 0 var(--rc-accent);
+            }
+
+            // moves after the one on the board, once the line can be stepped through
+            &.ahead {
+                opacity: 0.6;
+            }
+
+            &.bait .openings-move {
+                color: var(--rc-danger);
+            }
+        }
+    }
+
+    .openings-move {
+        font-weight: 600;
+        color: var(--rc-text-strong);
+    }
+
+    .openings-note {
+        color: var(--rc-text);
+    }
+
+    .openings-principle {
+        display: flex;
+        align-items: flex-start;
+        gap: 4px;
+        font-size: var(--rc-text-xs);
+        color: var(--rc-text-muted);
+
+        svg {
+            flex: 0 0 auto;
+            width: 14px;
+            height: 14px;
+            margin-top: 1px;
+        }
+
+        &.good svg {
+            color: var(--rc-accent);
+        }
+
+        &.caution svg {
+            color: var(--rc-danger);
+        }
+    }
+
+    .openings-steps {
+        margin-top: var(--rc-space-2);
+    }
+
+    .openings-list {
+        margin-top: var(--rc-space-3);
+
+        summary {
+            cursor: pointer;
+            color: var(--rc-text-muted);
+            margin-bottom: var(--rc-space-2);
+        }
+
+        tr {
+            cursor: pointer;
+        }
+
+        .openings-for,
+        .openings-state {
+            color: var(--rc-text-muted);
+            white-space: nowrap;
+        }
+    }
+}
