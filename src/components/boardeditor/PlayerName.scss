@@ -28,6 +28,12 @@
         }
     }
 
+    .player-rating {
+        flex-shrink: 0;
+        font-size: var(--rc-text-sm);
+        color: var(--rc-text-muted);
+    }
+
     // the material won stays on one line beside the name, which gives way first (F.8)
     .chess-material {
         flex-shrink: 0;

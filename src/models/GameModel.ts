@@ -5,6 +5,7 @@ import {
     Game,
     PgnNodeData,
     Node,
+    ChildNode,
     isChildNode,
     extend,
     makePgn,
@@ -337,6 +338,45 @@ export class GameModel {
         return this.getNewGameModel();
     }
 
+    /** The branches on the way to `path` where its line is not the first choice: each with
+     * the PGN node it leaves from and the move it takes there, nearest the root first. */
+    private sideBranches(path: Path) {
+        const branches: {
+            parent: Node<PgnNodeData>;
+            child: ChildNode<PgnNodeData>;
+        }[] = [];
+        for (let i = 1; i <= path.size(); i++) {
+            const parent = this.findPgnNode(
+                new Path(path.path.slice(0, 2 * i - 2)),
+            );
+            const child = this.findPgnNode(new Path(path.path.slice(0, 2 * i)));
+            if (!parent || !child || !isChildNode(child)) return [];
+            if (parent.children.indexOf(child) > 0)
+                branches.push({ parent, child });
+        }
+        return branches;
+    }
+
+    /** Whether the move at `path` is in a side line, not the main line. */
+    isInVariation = (path: Path) => this.sideBranches(path).length > 0;
+
+    /** Moves the line through `path` up one level (at its nearest branch it becomes the first
+     * choice), or with `toMainline` at every branch, so it becomes the main line. The paths
+     * stay the same: they are made of the moves, not of their order. */
+    promoteVariation(path: Path, toMainline = false): GameModel {
+        const branches = this.sideBranches(path);
+        if (!branches.length) return this;
+        for (const { parent, child } of toMainline
+            ? branches
+            : branches.slice(-1)) {
+            parent.children = [
+                child,
+                ...parent.children.filter((c) => c !== child),
+            ];
+        }
+        return this.getNewGameModel();
+    }
+
     public annotate(path: Path, nag: number): GameModel {
         const pgnNode = this.findPgnNode(path);
         if (!pgnNode) return this;
@@ -448,6 +488,13 @@ export class GameModel {
 
     public updateHeaders(headers: Map<string, string>) {
         headers.forEach((value, key) => this.game.headers.set(key, value));
+        return this.getNewGameModel();
+    }
+
+    /** Sets one tag; undefined removes it. */
+    public setHeader(tag: string, value: string | undefined) {
+        if (value === undefined) this.game.headers.delete(tag);
+        else this.game.headers.set(tag, value);
         return this.getNewGameModel();
     }
 

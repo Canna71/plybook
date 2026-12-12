@@ -55,7 +55,13 @@ the sidebar, or with a game from the Library, a database, History or a paste.
 - Use the arrows under the board, or the keyboard: ← and → for one move, ↑ and ↓ for the start
   and the end of the line. **?** lists every shortcut.
 - Click a move in **Moves** to go there. Right-click a move to comment on it, annotate it (!, ?,
-  …) or delete it.
+  …) or delete it. On a move in a variation, **Promote Variation** moves its line up one level
+  and **Make Main Line** makes it the game's main line (the old one becomes a variation).
+
+**Game details** (the section above Moves) shows the event, site, date, round and result, and
+edits them along with the ratings, the ECO code and the annotator: they are the game's PGN
+tags, so other chess programs show them too. The players' names are edited above and below the
+board, where their ratings show as well.
 
 **The engine** (the **Engine** section; **L** turns it on and off)
 - Each line shows its evaluation and moves. Click a move in a line to play it on the board.

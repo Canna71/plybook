@@ -1281,6 +1281,22 @@ Third round, triaged: bugs first, then requests, then research.
   (`feature/title-blur`): `Editable` (the title, a Library entry's name, the players in the
   board editor) ends the editing on any press outside it.
 
+## Owner feedback (2026-12-12)
+
+- [~] **F.48 Make a variation the main line** (owner, 2026-12-12: "after an alternate move is
+  entered, it should be possible to turn it into the mainline"). Done
+  (`feature/study-editor`), to try in the app: right-click a move in a side line →
+  "Promote Variation" (first choice at its nearest branch, as Lichess does) or "Make Main
+  Line" (at every branch). `GameModel.promoteVariation` reorders the PGN tree's children;
+  paths are made of the moves, so the move shown stays selected. Tested.
+- [~] **F.49 PGN tags in the main UI** (owner, 2026-12-12: "some PGN fields would be useful
+  to be edited and displayed on the main UI, not only the PGN text editor"). Done
+  (`feature/study-editor`), to try in the app: a **Game details** section above Moves
+  (folded at first; its header sums up event, site, date, round and result) edits Event,
+  Site, Date, Round, Result, White/Black Elo, ECO and Annotator (`models/pgnheaders.ts`,
+  tested: dates written as PGN does, a cleared Seven Tag Roster tag writes its "?"), and the
+  ratings show after the players' names by the board. Other tags stay in the PGN text.
+
 ## Last
 
 - [~] **X.1 App auto-update** (moved here from O.6 by the owner, 2026-10-25). Tauri's updater

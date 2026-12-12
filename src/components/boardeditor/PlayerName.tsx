@@ -12,7 +12,9 @@ const PlayerName: Component<{
     name: Accessor<string>;
     setName: (name: string) => void;
     color: Color;
-}> = ({ name, setName, color }) => {
+    /** The PGN rating (WhiteElo, BlackElo), shown after the name */
+    rating?: Accessor<number | undefined>;
+}> = ({ name, setName, color, rating }) => {
     const {
         editable,
         gameSignal: [game],
@@ -44,6 +46,9 @@ const PlayerName: Component<{
                 onSave={setName}
                 focus={false}
             />
+            <Show when={rating?.()}>
+                {(r) => <span class="player-rating">{r()}</span>}
+            </Show>
             <MaterialWon position={position} color={color} />
         </div>
     );
