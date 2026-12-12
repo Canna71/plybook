@@ -143,6 +143,30 @@ export interface AppSettings {
         /** "Take it back?" after a mistake */
         takebacks?: boolean;
     };
+    /** Board vision (O.8): the last setup, best scores and what is known of each square */
+    vision?: {
+        /** "find", "name" or "colour" (models/vision.ts VisionMode) */
+        mode?: string;
+        /** An area id of models/vision.ts AREAS */
+        area?: string;
+        /** The custom area: chosen files ("de") and ranks ("7") */
+        custom?: { files: string; ranks: string };
+        /** A length id of models/vision.ts LENGTHS */
+        length?: string;
+        /** "white", "black" or "random" */
+        orientation?: string;
+        /** Show the board's coordinates (off: the point is to learn them) */
+        coordinates?: boolean;
+        /** Squares missed or answered slowly come up more often */
+        weak?: boolean;
+        /** Best scores by bestKey (written as a whole) */
+        best?: Record<string, number>;
+        /** Per exercise, per square: times asked, missed, time of right answers (as a whole) */
+        stats?: Record<
+            string,
+            Record<string, { seen: number; missed: number; ms: number }>
+        >;
+    };
     layout: {
         columnsTemplate?: string;
         /** The sidebar shows icons only */
@@ -242,6 +266,17 @@ const DEFAULT: AppSettings = {
         levelFrom: "default",
         chattiness: "normal",
         takebacks: true,
+    },
+    vision: {
+        mode: "find",
+        area: "all",
+        custom: { files: "abcdefgh", ranks: "7" },
+        length: "1m",
+        orientation: "white",
+        coordinates: false,
+        weak: false,
+        best: {},
+        stats: {},
     },
     layout: {
         columnsTemplate: "200px 5px 1fr",

@@ -194,6 +194,30 @@ games. Play the move you think is best. If you are stuck, a hint shows the
 piece to move, then the move. **Analyze** opens the position in Analysis afterwards. Your
 results set your puzzle rating and how often each of your own puzzles comes back.
 
+## Board vision
+<!-- help: vision -->
+
+Learn the squares' names, so that a move read in a book or heard in a video lands on the board
+at once. Choose an exercise:
+- **Find the square:** a square is named; click it. The next one is shown beside it.
+- **Name the square:** a square is highlighted; type its name (a file letter, then a rank
+  number), or click the letter and number buttons. Backspace starts the name again.
+- **Square colour:** the board is covered; say whether the named square is light or dark, with
+  **L** and **D** (or ← and →).
+
+**Squares** keeps the exercise to a part of the board: the centre, one wing, one half, the two
+long diagonals, the edges, or files and ranks you choose (only rank 7, say, or the d and e
+files). **Length** is a time (30 seconds to 5 minutes: as many squares as you can), a number of
+squares (as fast as you can; each miss adds 2 seconds), or no limit, until you press **End**.
+**Board from** turns the board to Black's side, or either at random. Coordinates are hidden
+unless you turn them on.
+
+Each answer flashes the right square green, and a wrong click red. At the end you see your
+score, your best for the same exercise, and the board with the squares you missed (red) and
+the ones you were slow on (yellow). With **More of the squares I miss or answer slowly**, those
+squares come up more often in the next sessions. Press **Enter** to start or go again, **Esc**
+to end early (a timed or counted session ended early keeps no score).
+
 ## Play the engine
 <!-- help: play -->
 

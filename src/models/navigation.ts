@@ -69,6 +69,14 @@ export const NAVIGATION: NavGroup[] = [
                 owns: ["/puzzle"],
                 keywords: "tactics lichess mistakes",
             },
+            {
+                id: "vision",
+                label: "Board vision",
+                icon: "vision",
+                route: "/vision",
+                keywords:
+                    "coordinates squares names blindfold visualization notation",
+            },
         ],
     },
     {

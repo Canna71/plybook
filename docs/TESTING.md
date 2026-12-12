@@ -138,3 +138,28 @@ repository.
       it into a game's title while editing: it goes in as plain text, one line.
 - [ ] **Rename a pasted game**: paste a game from the clipboard, click its title, rename it and
       press Enter; Save then creates the file with that name.
+
+## Board vision (O.8)
+
+- [ ] **Find the square**: Train → Board vision, 30 seconds, Start. Clicking the named square
+      flashes it green and moves to the next (shown as "then …"); a wrong click flashes red
+      there and green on the right square. The clock counts down and the session ends at 0
+      with the score, the best, and missed squares red / slow ones yellow on the board.
+- [ ] **Name the square**: a square is highlighted; typing `e` then `4` answers (the prompt
+      shows `e_` in between, Backspace clears); the a–h and 1–8 buttons do the same.
+- [ ] **Square colour**: the board is covered while it runs; L / D (and ← / →) answer; the
+      line under the score says the right colour after a miss.
+- [ ] **Areas**: choosing Centre, Long diagonals, Edges… tints those squares on the setup board
+      and only they are asked. "Files and ranks I choose" with only rank 7 asks a7–h7 only; no
+      file chosen disables Start.
+- [ ] **Lengths**: 20 squares ends after the 20th answer with the time (+2 s per miss noted);
+      No limit runs until End (Esc) and shows "N of M". Esc in a timed session: "Ended early:
+      no score kept".
+- [ ] **Black's side / random**: the board turns, and clicks still land on the right squares.
+- [ ] **Coordinates**: the checkbox shows them (in the Appearance style; with "off" there, none).
+- [ ] **Best and weak squares**: a better score says "New best!" and shows as the best on the
+      setup next time (also after a restart). With "More of the squares I miss…" on, squares
+      missed before come up noticeably more often.
+- [ ] **Enter** starts from the setup and goes again from the result.
+- [ ] **Built app**: the square colours (green, red, yellow, the accent tint) show the same as
+      in dev (CSP).

@@ -1,0 +1,234 @@
+// Board vision (Vision.tsx)
+.vision_view {
+    display: flex;
+    gap: 16px;
+    height: 100%;
+    padding: 16px;
+    overflow: auto;
+
+    .vision-board {
+        position: relative;
+        flex: 0 0 auto;
+        width: min(calc(100vh - 64px), 60%);
+        // not stretched to the row's height: the board stays square
+        align-self: flex-start;
+        aspect-ratio: 1;
+    }
+
+    // squares marked by the trainer (chessground's highlight.custom classes)
+    cg-board square {
+        &.vision-area {
+            background-color: color-mix(in srgb, var(--rc-accent) 22%, transparent);
+        }
+        &.vision-target {
+            background-color: color-mix(in srgb, var(--rc-accent) 65%, transparent);
+            box-shadow: inset 0 0 0 3px var(--rc-accent);
+        }
+        &.vision-right {
+            background-color: hsla(
+                var(--bulma-success-h),
+                var(--bulma-success-s),
+                var(--bulma-success-l),
+                0.6
+            );
+        }
+        &.vision-wrong,
+        &.vision-missed {
+            background-color: hsla(
+                var(--bulma-danger-h),
+                var(--bulma-danger-s),
+                var(--bulma-danger-l),
+                0.6
+            );
+        }
+        &.vision-slow {
+            background-color: hsla(
+                var(--bulma-warning-h),
+                var(--bulma-warning-s),
+                var(--bulma-warning-l),
+                0.6
+            );
+        }
+    }
+
+    // the colour exercise is done without looking
+    .vision-cover {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--rc-radius);
+        background-color: var(--rc-surface-2);
+        color: var(--rc-text-muted);
+        font-size: var(--rc-text-xl);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    .vision-panel {
+        flex: 1;
+        min-width: 280px;
+        max-width: 440px;
+    }
+
+    .vision-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--rc-space-3);
+        padding: var(--rc-space-3) var(--rc-space-3) var(--rc-space-4);
+        border: 1px solid var(--rc-border);
+        border-left: 4px solid var(--rc-accent);
+        border-radius: var(--rc-radius);
+        background-color: var(--rc-surface);
+    }
+
+    .vision-title {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--rc-space-2);
+        font-size: var(--rc-text-xs);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--rc-text-muted);
+    }
+
+    .vision-clock {
+        text-transform: none;
+        letter-spacing: normal;
+        font-size: var(--rc-text-md);
+        color: var(--rc-text-strong);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .vision-setup,
+    .vision-result {
+        display: flex;
+        flex-direction: column;
+        gap: var(--rc-space-2);
+
+        .buttons,
+        .field {
+            margin-bottom: 0;
+        }
+
+        .checkbox {
+            font-size: var(--rc-text-sm);
+        }
+    }
+
+    .vision-muted {
+        font-size: var(--rc-text-sm);
+        color: var(--rc-text-muted);
+    }
+
+    .vision-count {
+        margin-left: var(--rc-space-2);
+    }
+
+    .vision-custom {
+        display: flex;
+        flex-direction: column;
+        gap: var(--rc-space-1);
+    }
+
+    .vision-keys {
+        display: flex;
+        gap: var(--rc-space-1);
+
+        .button {
+            flex: 1;
+            min-width: 0;
+            padding-inline: 0;
+            font-weight: 600;
+        }
+    }
+
+    .vision-prompt {
+        display: flex;
+        align-items: baseline;
+        gap: var(--rc-space-3);
+        min-height: 5.5rem;
+    }
+
+    .vision-square {
+        font-size: 4.5rem;
+        line-height: 1;
+        font-weight: 700;
+        color: var(--rc-text-strong);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .vision-typed {
+        letter-spacing: 0.1em;
+    }
+
+    .vision-next {
+        font-size: var(--rc-text-lg);
+        color: var(--rc-text-muted);
+    }
+
+    .vision-colours .button {
+        flex: 1;
+    }
+
+    .vision-score {
+        display: flex;
+        align-items: center;
+        gap: var(--rc-space-3);
+        font-variant-numeric: tabular-nums;
+
+        span {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--rc-space-1);
+        }
+
+        svg {
+            width: 1.1em;
+            height: 1.1em;
+        }
+    }
+
+    .vision-ok {
+        color: var(--bulma-success);
+        font-weight: 600;
+    }
+
+    .vision-ko {
+        color: var(--rc-danger);
+        font-weight: 600;
+    }
+
+    .vision-last {
+        margin-left: auto;
+        font-size: var(--rc-text-sm);
+        color: var(--rc-text-muted);
+    }
+
+    .vision-big {
+        font-size: 2.5rem;
+        line-height: 1.1;
+        font-weight: 700;
+        color: var(--rc-text-strong);
+    }
+
+    .vision-swatch {
+        display: inline-block;
+        width: 0.8em;
+        height: 0.8em;
+        margin-right: var(--rc-space-1);
+        border-radius: 2px;
+
+        &.missed {
+            background-color: var(--rc-danger);
+        }
+
+        &.slow {
+            background-color: var(--bulma-warning);
+        }
+    }
+}

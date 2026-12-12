@@ -686,6 +686,19 @@ How this file is used:
   --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` (cached with
   rust-cache; the frontend is built first because Tauri embeds `dist`). Checked locally on
   macOS; Windows is confirmed by the first CI run. (Vitest runs in CI since P1.2.)
+- [~] **O.8 Board vision** (requested 2026-12-12: a coordinates trainer like chess.com's, but
+  on parts of the board and with longer sessions). Done (`feature/vision-trainer`; owner
+  review pending): **Board vision** under Train (`/vision`). Three exercises: find a named
+  square (click it), name a highlighted one (type file and rank, or buttons), and say a
+  square's colour with the board covered (L/D). Squares: whole board, centre c3–f6, either
+  wing, either half, the two long diagonals, the edges, or chosen files × ranks. Lengths:
+  30 s / 1 / 2 / 5 min (score: right answers), 20 / 50 / 100 squares (score: time plus 2 s a
+  miss), or no limit. Board from White, Black or either at random; coordinates hidden unless
+  turned on. Best score per exercise, squares, length and side (`vision.best`); per-square
+  stats per exercise (`vision.stats`) drive "more of the squares I miss or answer slowly"
+  (weights in `squareWeights`) and the end board (missed red, slow yellow).
+  `models/vision.ts` (tested), `Views/Vision.tsx`. Not yet: naming moves (chess.com's "Moves"
+  mode: a piece's move shown, typed in SAN), a history of sessions over time.
 
 ## Known refactor targets (do them when touching the code)
 
