@@ -83,3 +83,74 @@ describe("GameModel.applyMoves", () => {
         ]);
     });
 });
+
+describe("GameModel.promoteVariation", () => {
+    // 1. e4 e5 (1... c5 2. Nf3 (2. Nc3 Nc6) 2... d6) 2. Nf3 *
+    const PGN = "1. e4 e5 (1... c5 2. Nf3 (2. Nc3 Nc6) 2... d6) 2. Nf3 *";
+    /** The path of the line of these moves, from the start */
+    const pathOf = (game: ReturnType<typeof makeGame>, sans: string[]) => {
+        let node = game.moves;
+        let path = Path.root;
+        for (const san of sans) {
+            const next = node.children.find((c) => c.data.san === san)!;
+            path = next.data.path;
+            node = next;
+        }
+        return path;
+    };
+    const mainline = (game: ReturnType<typeof makeGame>) =>
+        game.mainline.map((p) => p.san).join(" ");
+
+    it("knows the main line from a side line", () => {
+        const g = makeGame(PGN);
+        expect(g.isInVariation(pathOf(g, ["e4", "e5", "Nf3"]))).toBe(false);
+        expect(g.isInVariation(pathOf(g, ["e4", "c5"]))).toBe(true);
+        expect(g.isInVariation(pathOf(g, ["e4", "c5", "Nc3", "Nc6"]))).toBe(
+            true,
+        );
+    });
+
+    it("promotes one level at the nearest branch", () => {
+        const g = makeGame(PGN);
+        const nc6 = pathOf(g, ["e4", "c5", "Nc3", "Nc6"]);
+        const once = g.promoteVariation(nc6);
+        // Nc3 is now the first choice after 1...c5, but c5 is still a side line
+        expect(mainline(once)).toBe("e4 e5 Nf3");
+        expect(once.pgn()).toContain(
+            "( 1... c5 2. Nc3 ( 2. Nf3 d6 ) 2... Nc6 )",
+        );
+        const twice = once.promoteVariation(nc6);
+        expect(mainline(twice)).toBe("e4 c5 Nc3 Nc6");
+        expect(twice.isInVariation(nc6)).toBe(false);
+    });
+
+    it("makes a deep line the main line in one step, keeping the others", () => {
+        const g = makeGame(PGN);
+        const nc6 = pathOf(g, ["e4", "c5", "Nc3", "Nc6"]);
+        const main = g.promoteVariation(nc6, true);
+        expect(mainline(main)).toBe("e4 c5 Nc3 Nc6");
+        expect(main.pgn()).toContain("( 1... e5 2. Nf3 )");
+        expect(main.pgn()).toContain("( 2. Nf3 d6 )");
+        // the path still finds the same move
+        expect(main.dataAt(nc6)).toMatchObject({ san: "Nc6" });
+    });
+
+    it("leaves a main line move alone", () => {
+        const g = makeGame(PGN);
+        expect(g.promoteVariation(pathOf(g, ["e4", "e5"]), true)).toBe(g);
+    });
+});
+
+describe("GameModel.setHeader", () => {
+    it("sets and removes tags", () => {
+        const g = makeGame(PGN_WITH_TAGS)
+            .setHeader("Event", "Linares")
+            .setHeader("Annotator", undefined);
+        const pgn = g.pgn();
+        expect(pgn).toContain('[Event "Linares"]');
+        expect(pgn).not.toContain("Annotator");
+        expect(g.setHeader("Result", "1-0").pgn()).toMatch(/1-0\s*$/);
+    });
+});
+
+const PGN_WITH_TAGS = '[Event "?"]\n[Annotator "Me"]\n\n1. e4 *\n';

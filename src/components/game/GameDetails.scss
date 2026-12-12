@@ -1,0 +1,34 @@
+// The game's details (GameDetails.tsx): two columns of small labelled fields
+.game-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--rc-space-2) var(--rc-space-3);
+    padding: 0 var(--rc-space-1);
+}
+
+.game-details-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+
+    > span {
+        font-size: var(--rc-text-xs);
+        color: var(--rc-text-muted);
+    }
+
+    .select,
+    .select select {
+        width: 100%;
+    }
+}
+
+// in the folded header: one line, cut short when the panel is narrow
+.game-details-summary {
+    display: block;
+    max-width: 22em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--rc-text);
+}

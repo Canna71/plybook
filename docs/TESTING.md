@@ -180,3 +180,24 @@ repository.
       position" says Bxd1 looks natural and loses, with "Train it"; after 5…Bxd1 it says
       Bxf7+ punishes it.
 - [ ] **Light theme**: the principle ticks and warnings and the bait in the line are readable.
+
+## Study editor: main line and game details, F.48 and F.49 (branch feature/study-editor)
+
+- [ ] **Promote a variation**: in Analysis play 1.e4 e5 2.Nf3, go back to 1.e4, play 1…c5
+      2.Nc3 then back to 1…c5 and play 2.Nf3 d6. Right-click 2…d6: "Promote Variation" and
+      "Make Main Line" are first in the menu; on a main-line move they are not there.
+      "Promote Variation" on d6 puts 2.Nf3 first after 1…c5 (c5 still a side line); again,
+      1…c5 becomes the main line. The move stays selected, and Save writes the new order.
+- [ ] **Make Main Line** on a move two side lines deep makes the whole line the main line in
+      one step; the old main line is kept as a variation.
+- [ ] **Game details**: the section above Moves is folded the first time, with "Event, Site ·
+      year · Round n · result" in its header when the tags are set. Open it: typing a field
+      and Enter (or clicking away) changes the PGN (Edit the PGN text shows it) and marks the
+      game modified; Esc puts the old value back. "2024-5-1" in Date becomes 2024.05.01.
+      Clearing Event writes `[Event "?"]`; clearing Annotator removes the tag. The Result list
+      also changes the result after the moves.
+- [ ] **Ratings**: a game with WhiteElo/BlackElo (from Lichess or chess.com) shows them after
+      the names above and below the board; changing White Elo in the details updates it.
+- [ ] **Not while playing**: the details section is not shown in Play during a game, nor in
+      puzzles.
+- [ ] **Light theme**: the fields and the summary are readable.

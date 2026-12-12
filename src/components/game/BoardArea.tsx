@@ -77,6 +77,7 @@ const BoardArea: Component<BoardAreaProps> = (props) => {
                                 (color === "white" ? "White" : "Black")
                             }
                             setName={(name) => setPlayer(color, name)}
+                            rating={() => game()?.players[color].rating}
                             color={color}
                         />
                     )}

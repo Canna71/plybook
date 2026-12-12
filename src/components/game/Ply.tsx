@@ -8,6 +8,7 @@ import {
 } from "solid-js";
 import { HierarchicalMoveData } from "../../models/tree";
 import { useContextMenu } from "../common/contextmenu";
+import type { MenuOptions } from "@tauri-apps/api/menu";
 import { Dynamic } from "solid-js/web";
 import { range } from "es-toolkit";
 import { GameContext } from "./GameContext";
@@ -486,42 +487,67 @@ export const Ply: Component<PlyProps> = ({ line, color, tooltipEnabled }) => {
         const ng = game()?.annotate(plyData!.path, -1);
         setGame(ng);
     };
+    const onPromote = (toMainline: boolean) => {
+        const g = game();
+        if (g) setGame(g.promoteVariation(plyData!.path, toMainline));
+    };
+
+    /** Only a move in a side line can be promoted */
+    const promoteItems = () =>
+        plyData && game()?.isInVariation(plyData.path)
+            ? [
+                  {
+                      id: "moves_promote",
+                      text: "Promote Variation",
+                      action: () => onPromote(false),
+                  },
+                  {
+                      id: "moves_make_mainline",
+                      text: "Make Main Line",
+                      action: () => onPromote(true),
+                  },
+              ]
+            : [];
+
     // context menu functions
 
-    const onContextMenuInternal = useContextMenu({
-        items: [
-            {
-                id: "moves_comment_before",
-                text: "Add Comment Before",
-                action: () => onAddComment(true),
-            },
-            {
-                id: "moves_comment_after",
-                text: "Add Comment After",
-                action: () => onAddComment(false),
-            },
-            { id: "moves_delete", text: "Delete", action: onDelete },
-            { item: "Separator" },
-            {
-                id: "moves_annotate",
-                text: "Annotate",
-                items: range(1, 255)
-                    .filter((n) => !!getChessAnnotationSymbol(n))
-                    .map((n) => {
-                        return {
-                            id: `moves_annotate_${n}`,
-                            text: `${getChessAnnotationSymbol(n)} ${getChessDescription(n)}`,
-                            action: () => onAnnotate(n),
-                        };
-                    }),
-            },
-            {
-                id: "moves_clear_annotation",
-                text: "Clear Annotations",
-                action: onClearAnnotation,
-            },
-        ],
-    });
+    const onContextMenuInternal = useContextMenu(
+        (): MenuOptions => ({
+            items: [
+                ...promoteItems(),
+                {
+                    id: "moves_comment_before",
+                    text: "Add Comment Before",
+                    action: () => onAddComment(true),
+                },
+                {
+                    id: "moves_comment_after",
+                    text: "Add Comment After",
+                    action: () => onAddComment(false),
+                },
+                { id: "moves_delete", text: "Delete", action: onDelete },
+                { item: "Separator" },
+                {
+                    id: "moves_annotate",
+                    text: "Annotate",
+                    items: range(1, 255)
+                        .filter((n) => !!getChessAnnotationSymbol(n))
+                        .map((n) => {
+                            return {
+                                id: `moves_annotate_${n}`,
+                                text: `${getChessAnnotationSymbol(n)} ${getChessDescription(n)}`,
+                                action: () => onAnnotate(n),
+                            };
+                        }),
+                },
+                {
+                    id: "moves_clear_annotation",
+                    text: "Clear Annotations",
+                    action: onClearAnnotation,
+                },
+            ],
+        }),
+    );
 
     const onContextMenu = (e: MouseEvent) => {
         if (editable()) {

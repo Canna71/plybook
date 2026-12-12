@@ -1,5 +1,5 @@
 // The panel beside the board (UX overhaul, step 4): one toolbar, then sections that fold
-// (PanelSection): Engine, Moves, About this position, Game review, Explorer. Split out of
+// (PanelSection): Engine, Game details, Moves, About this position, Game review, Explorer. Split out of
 // GameManager; it reads the game from GameContext and takes the engine's output as props.
 
 import { Accessor, Component, JSX, Show, useContext } from "solid-js";
@@ -24,6 +24,7 @@ import TablebaseInfo from "./TablebaseInfo";
 import ReviewPanel from "./ReviewPanel";
 import Explorer from "./Explorer";
 import PgnTextArea from "./PgnTextArea";
+import GameDetails from "./GameDetails";
 
 const AnalysisPanel: Component<{
     /** The training frame, first, in puzzles */
@@ -89,6 +90,16 @@ const AnalysisPanel: Component<{
                         </p>
                     </Show>
                 </PanelSection>
+            </Show>
+
+            <Show
+                when={
+                    viewMode() === ViewMode.MOVES &&
+                    !isPuzzleMode() &&
+                    !playingEngine()
+                }
+            >
+                <GameDetails isEditable={props.isEditable} />
             </Show>
 
             <Show when={viewMode() === ViewMode.MOVES && !isPuzzleMode()}>
