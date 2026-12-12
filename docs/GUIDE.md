@@ -179,6 +179,28 @@ the opponent's moves and asks for yours, and **Edit** opens the file. Removing a
 stops its training; the file is kept. Each move comes back on a spaced-repetition schedule: soon after a
 mistake, later and later as you get it right.
 
+## Opening traps
+<!-- help: openings -->
+
+Opening traps are lines where a natural-looking move loses at once: grabbing a piece that is
+defended by a mate, breaking a pin that was not one, taking a pawn while behind in development.
+Each trap is trained from both sides:
+
+- **Avoid the trap:** the opening plays itself to the critical moment, with you on the side being
+  lured. Find a move that does not fall in. If you take the bait, the punishment is played out.
+- **Spring the trap:** your opponent takes the bait. Find the moves that punish it.
+
+Every move of the line is explained: why it is played, and what the opening principles say about
+it (a tick for developing, taking the centre or castling; a warning for moving the queen early,
+moving a piece twice, weakening the king or grabbing pawns behind in development). Principles are
+guidelines: traps are exactly the places where following one blindly loses. Once a trap is done,
+step through the line with **Back** and **Forward**, or open it in **Analyze** with the notes as
+comments. Each trap and side comes back on a spaced-repetition schedule; **All traps** lists them
+to pick one.
+
+In Analysis, "About this position" says when the position is a known trap, with a link to train
+it.
+
 ## Puzzles
 <!-- help: puzzles -->
 

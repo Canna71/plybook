@@ -26,6 +26,7 @@ import Books from "./Views/Books";
 import Repertoires from "./Views/Repertoires";
 import RepertoireTrainer from "./Views/RepertoireTrainer";
 import Vision from "./Views/Vision";
+import OpeningTrainer from "./Views/OpeningTrainer";
 
 function App() {
     // dynamically load css in assets folder
@@ -58,6 +59,7 @@ function App() {
                 <Route path="/repertoires" component={Repertoires} />
                 <Route path="/repertoire" component={RepertoireTrainer} />
                 <Route path="/vision" component={Vision} />
+                <Route path="/openings" component={OpeningTrainer} />
 
                 <Route
                     path="/analysis"

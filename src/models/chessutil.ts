@@ -11,8 +11,8 @@ import {
     squareFile,
     squareRank,
 } from "chessops";
-import { parseSquare, squareFromCoords } from "chessops/util";
-import { makeSan } from "chessops/san";
+import { parseSquare, roleToChar, squareFromCoords } from "chessops/util";
+import { makeSan, parseSan } from "chessops/san";
 
 /** The move from one square name to another ("e2", "e4"), without a promotion */
 export function makeMove(orig: string, dest: string): NormalMove {
@@ -56,4 +56,35 @@ export function getEnPassantSquares(setup: Setup, whitesTurn: boolean) {
             return undefined;
         })
         .filter((square) => square !== undefined) as string[];
+}
+
+/**
+ * A line in SAN ("e4 e5 Nf3", move numbers allowed) as UCI moves from `pos` (not changed).
+ * Castling comes out as the king's two-square move (e1g1). Undefined if a move is illegal.
+ */
+export function sanLineToUci(
+    pos: Position,
+    line: string,
+): string[] | undefined {
+    const p = pos.clone();
+    const out: string[] = [];
+    for (const token of line.split(/\s+/)) {
+        if (!token || /^\d+\.+$/.test(token)) continue;
+        const move = parseSan(p, token.replace(/^\d+\.+/, ""));
+        if (!move || !("from" in move)) return undefined;
+        const castle =
+            p.board.get(move.from)?.role === "king" &&
+            p.board.get(move.to)?.role === "rook" &&
+            p.board.get(move.to)?.color === p.turn;
+        const to = castle
+            ? move.from + (squareFile(move.to) > squareFile(move.from) ? 2 : -2)
+            : move.to;
+        out.push(
+            makeSquare(move.from) +
+                makeSquare(to) +
+                (move.promotion ? roleToChar(move.promotion) : ""),
+        );
+        p.play(move);
+    }
+    return out;
 }
