@@ -5,7 +5,7 @@
 //
 // A command: { "id": "any unique value", "go": "/route", "click": "css selector",
 //              "type": "text", "key": "ArrowRight", "theme": "light" | "dark" | "",
-//              "move": "e2e4 g1f3", "draw": "e2e4 d4d4", "scroll": "css selector",
+//              "move": "e2e4 g1f3", "draw": "e2e4 d4d4", "right": true, "shift": true, "scroll": "css selector",
 //              "hover": "css selector", "paste": "PGN, FEN or a Chessable lesson's JSON",
 //              "blur": true }
 
@@ -26,6 +26,12 @@ type Command = {
     move?: string;
     /** Drags on the main board, "e2e4" or "e4e4" for one square, separated by spaces */
     draw?: string;
+    /** "draw" with the right button, as chessground draws on its own (no pen, no Shift) */
+    right?: boolean;
+    /** "draw" with Shift held (and Option, Cmd for the colours: "alt", "meta") */
+    shift?: boolean;
+    alt?: boolean;
+    meta?: boolean;
     /** Scrolls this element into view (after the other commands) */
     scroll?: string;
     /** Moves the mouse onto this element (mouseenter and mouseover) */
@@ -53,8 +59,11 @@ function mainBoard(): HTMLElement | undefined {
     return best;
 }
 
+/** The modifier keys held for the next "draw" */
+let held = { shiftKey: false, altKey: false, metaKey: false };
+
 /** A point at the centre of a square of the board, for mouse events */
-function squareAt(board: HTMLElement, square: string) {
+function squareAt(board: HTMLElement, square: string, button = 0) {
     const r = board.getBoundingClientRect();
     const white = !board.closest(".orientation-black");
     const file = square.charCodeAt(0) - 97;
@@ -64,7 +73,9 @@ function squareAt(board: HTMLElement, square: string) {
     return {
         clientX: r.left + ((col + 0.5) * r.width) / 8,
         clientY: r.top + ((row + 0.5) * r.height) / 8,
-        button: 0,
+        button,
+        buttons: button === 2 ? 2 : 1,
+        ...held,
         bubbles: true,
     };
 }
@@ -83,22 +94,33 @@ const frame = () => new Promise((done) => setTimeout(done, 50));
  * notes the square under the pointer on the next frame, so a press released at once draws
  * nothing. The same square twice is a click that lasts (a circle in pen mode).
  */
-async function dragSquares(board: HTMLElement, from: string, to: string) {
-    board.dispatchEvent(new MouseEvent("mousedown", squareAt(board, from)));
+async function dragSquares(
+    board: HTMLElement,
+    from: string,
+    to: string,
+    button = 0,
+) {
+    board.dispatchEvent(
+        new MouseEvent("mousedown", squareAt(board, from, button)),
+    );
     await frame();
-    document.dispatchEvent(new MouseEvent("mousemove", squareAt(board, to)));
+    document.dispatchEvent(
+        new MouseEvent("mousemove", squareAt(board, to, button)),
+    );
     await frame();
-    document.dispatchEvent(new MouseEvent("mouseup", squareAt(board, to)));
+    document.dispatchEvent(
+        new MouseEvent("mouseup", squareAt(board, to, button)),
+    );
 }
 
 /** Drags each "e2e4" in turn (arrows in pen mode; "e4e4" a circle) */
-async function drawShapes(shapes: string) {
+async function drawShapes(shapes: string, button = 0) {
     for (const s of shapes
         .split(/\s+/)
         .filter((m) => /^[a-h][1-8][a-h][1-8]$/.test(m))) {
         const board = mainBoard();
         if (!board) return log.warn("no board for", s);
-        await dragSquares(board, s.slice(0, 2), s.slice(2, 4));
+        await dragSquares(board, s.slice(0, 2), s.slice(2, 4), button);
         await frame();
     }
 }
@@ -195,7 +217,14 @@ export function startDevDriver(navigate: (to: string) => void) {
                 );
             }
             if (cmd.move) playMoves(cmd.move);
-            if (cmd.draw) void drawShapes(cmd.draw);
+            if (cmd.draw) {
+                held = {
+                    shiftKey: !!cmd.shift,
+                    altKey: !!cmd.alt,
+                    metaKey: !!cmd.meta,
+                };
+                void drawShapes(cmd.draw, cmd.right ? 2 : 0);
+            }
             if (cmd.scroll) {
                 const el = document.querySelector(cmd.scroll);
                 if (el) el.scrollIntoView({ block: "center" });
