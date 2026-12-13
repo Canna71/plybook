@@ -59,6 +59,23 @@
         gap: var(--rc-space-2);
     }
 
+    .panel-section:not(.grow) > .panel-section-body {
+        // a section's content keeps its height and the body scrolls, rather than being
+        // squashed (the engine lines, overflow: hidden, shrank to nothing under a long
+        // explanation)
+        > * {
+            flex-shrink: 0;
+        }
+
+        // the explanation of the engine's move: it gives way and scrolls, so the engine
+        // lines under it stay in view
+        > .what-if {
+            flex-shrink: 1;
+            min-height: 5em;
+            overflow-y: auto;
+        }
+    }
+
     .panel-section.grow .panel-section-body {
         flex: 1;
         overflow: hidden;

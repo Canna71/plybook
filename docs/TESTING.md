@@ -201,3 +201,11 @@ repository.
 - [ ] **Not while playing**: the details section is not shown in Play during a game, nor in
       puzzles.
 - [ ] **Light theme**: the fields and the summary are readable.
+
+## Analysis panel scrolling (branch feature/panel-scroll)
+
+- [ ] **Engine lines under a long explanation**: in Analysis, a position where the engine's
+      move gets a long explanation (with Evidence and a "Then …" line): the three engine lines
+      show whole under it; the explanation scrolls inside itself instead. With the window
+      made short, the Engine section scrolls rather than squashing its lines. About this
+      position, Game review and Explorer scroll the same way when long.
